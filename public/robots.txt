@@ -1,0 +1,6 @@
+# JF Oficina e Troca de Óleo
+User-agent: *
+Allow: /
+
+# Ao publicar no domínio oficial, ative a linha abaixo com o endereço real do site:
+# Sitemap: https://SEU-DOMINIO/sitemap.xml

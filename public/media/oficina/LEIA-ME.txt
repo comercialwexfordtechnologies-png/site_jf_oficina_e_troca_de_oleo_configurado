@@ -1,0 +1,11 @@
+SEÇÃO OFICINA — "Nosso espaço. Nossa estrutura." (galeria cinematográfica pela rolagem)
+
+Fotos usadas (enviadas pela JF, sem edição — apenas convertidas para web), em galeria/:
+  01-fachada   Fachada iluminada              (original: arquivos-originais/oficina-galeria/Fachada_JF_Oficina_Iluminada.png)
+  02-estrutura Interior com os elevadores     (original: Oficina_Automotiva_JF_Noite.png)
+  03-espaco    Boxes e espaço de trabalho     (original: Oficina_JF_Confianca_que_Move_Voce.png)
+Cada foto tem: -full.webp (telas grandes), -900.webp (celular) e -full.jpg (navegadores sem WebP).
+
+Os vídeos anteriores desta seção (fachada v5 e interior v3) estão guardados em
+arquivos-originais/video/ e não são mais usados pelo site.
+Arquivos fachada-v4-*, fachada-v5-* e oficina-v3-* que ainda estiverem nesta pasta podem ser apagados.

@@ -1,0 +1,11 @@
+FOTOS DOS SERVIÇOS (carrossel)
+
+Um arquivo por serviço. Para trocar, mantenha o nome do arquivo (ou ajuste em src/config/content.ts):
+  servico-troca-de-oleo.webp
+  servico-revisao-preventiva.webp
+  servico-filtros-lubrificacao.webp
+  servico-diagnostico.webp
+  servico-manutencao.webp
+
+Formato recomendado: 1600 x 1250 px (proporção ~1,28 : 1), WebP ou JPG, até ~250 KB.
+As fotos atuais foram recortadas da arte de referência e ampliadas: são provisórias.
