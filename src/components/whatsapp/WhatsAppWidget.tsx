@@ -138,7 +138,7 @@ export function WhatsAppWidget() {
         }
       }
       const nodes = document.querySelectorAll<HTMLElement>(
-        'main a, main button, main input, main select, main textarea, main label, .chapter.is-on, footer a',
+        'main a, main button, main input, main select, main textarea, main label, .chapter.is-on, footer a, footer button',
       );
       // aviso de cookies aberto (celular): o botão fica logo acima do aviso; se ali houver um
       // controle da página, ele se recolhe até o visitante fazer a escolha (sem cobrir nada)

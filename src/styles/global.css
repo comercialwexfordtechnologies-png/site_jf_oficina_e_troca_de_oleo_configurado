@@ -3663,7 +3663,7 @@ p {
     top: 12px;
     right: 12px;
     padding: 7px 10px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .ofc__captions {
     left: 20px;
@@ -4096,5 +4096,25 @@ p {
 @media (prefers-reduced-motion: reduce) {
   .cc {
     animation: none;
+  }
+}
+
+/* ---------- Auditoria final (dez/2026): áreas de toque em telas sensíveis ao toque ---------- */
+/* área clicável maior, invisível: o desenho dos elementos não muda */
+@media (pointer: coarse) {
+  .svc-card__cta {
+    position: relative;
+  }
+  .svc-card__cta::after {
+    content: '';
+    position: absolute;
+    inset: -4px -2px;
+  }
+}
+@media (pointer: coarse) and (min-width: 901px) {
+  .header__nav a::before {
+    content: '';
+    position: absolute;
+    inset: -4px -2px;
   }
 }
