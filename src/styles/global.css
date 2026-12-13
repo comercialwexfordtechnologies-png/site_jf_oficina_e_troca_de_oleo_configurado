@@ -4118,3 +4118,37 @@ p {
     inset: -4px -2px;
   }
 }
+
+/* ---------- DIFERENCIAIS: foto vertical (Carlos JF) ---------- */
+/* foto à esquerda ocupando as duas linhas; título e pilares à direita.
+   A largura acompanha a altura da tela, sempre na proporção original 3:4 (sem cortes nem distorção). */
+.pillars-layout--portrait {
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  grid-template-areas:
+    'photo head'
+    'photo pillars';
+  column-gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+.pillars-layout--portrait .pillars-photo {
+  align-self: center;
+  justify-self: start;
+  width: min(100%, calc((100svh - var(--header-h) - 72px) * 0.75));
+  min-width: min(100%, 320px);
+}
+.pillars-layout--portrait .pillars {
+  align-self: start;
+}
+@media (max-width: 1080px) {
+  .pillars-layout--portrait {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'head'
+      'photo'
+      'pillars';
+  }
+  .pillars-layout--portrait .pillars-photo {
+    width: min(100%, 560px);
+    min-width: 0;
+  }
+}

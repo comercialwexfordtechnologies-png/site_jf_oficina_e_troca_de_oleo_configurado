@@ -1,6 +1,8 @@
-Foto da seção DIFERENCIAIS (profissional da JF em diagnóstico automotivo).
-Arquivo enviado pela JF, sem recortes nem edições — só convertido para web:
-  jf-diagnostico-1408.webp  (telas grandes)
-  jf-diagnostico-800.webp   (celular)
-  jf-diagnostico-1408.jpg   (navegadores sem WebP)
-Original em: arquivos-originais/Diagnostico_Automotivo_na_JF_Oficina.png
+Foto da seção DIFERENCIAIS: Carlos, da JF Oficina, diante do painel de ferramentas (foto real enviada pela JF).
+Tratamento leve, sem alterar o conteúdo: +4% de brilho, +6% de contraste e um leve reforço de nitidez.
+Sem cortes e sem redimensionar para cima (proporção original 3:4, 972×1296).
+  jf-carlos-972.webp  (telas grandes)
+  jf-carlos-640.webp  (celular)
+  jf-carlos-972.jpg   (navegadores sem WebP)
+Original sem tratamento: arquivos-originais/Carlos_JF_original.jpeg
+A foto anterior (diagnóstico) está guardada em arquivos-originais/diferenciais-anterior/.

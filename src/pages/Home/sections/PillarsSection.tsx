@@ -3,13 +3,13 @@ import { pillars } from '@/config/content';
 import { useReveal } from '@/hooks/useReveal';
 import { asset } from '@/lib/asset';
 
-/** Diferenciais: foto da equipe JF em diagnóstico + os quatro pilares em "painel de instrumentos" */
+/** Diferenciais: foto vertical do Carlos na bancada da JF + os quatro pilares em "painel de instrumentos" */
 export function PillarsSection() {
   const ref = useRef<HTMLElement>(null);
   useReveal(ref);
   return (
     <section ref={ref} id="diferenciais" className="band band--pillars">
-      <div className="wrap pillars-layout pillars-layout--photo">
+      <div className="wrap pillars-layout pillars-layout--photo pillars-layout--portrait">
         <header className="section-head section-head--left pillars-head" data-reveal>
           <p className="kicker">Diferenciais</p>
           <h2>Cuidado e confiança em cada detalhe</h2>
@@ -21,16 +21,16 @@ export function PillarsSection() {
             <picture>
               <source
                 type="image/webp"
-                srcSet={`${asset('/media/diferenciais/jf-diagnostico-800.webp')} 800w, ${asset('/media/diferenciais/jf-diagnostico-1408.webp')} 1408w`}
-                sizes="(max-width: 1080px) 100vw, 46vw"
+                srcSet={`${asset('/media/diferenciais/jf-carlos-640.webp')} 640w, ${asset('/media/diferenciais/jf-carlos-972.webp')} 972w`}
+                sizes="(max-width: 1080px) min(100vw, 560px), 34vw"
               />
               <img
-                src={asset('/media/diferenciais/jf-diagnostico-1408.jpg')}
-                width={1408}
-                height={1117}
+                src={asset('/media/diferenciais/jf-carlos-972.jpg')}
+                width={972}
+                height={1296}
                 loading="lazy"
                 decoding="async"
-                alt="Profissional da JF Oficina, de macacão preto com o logo da JF, faz o diagnóstico eletrônico de um carro com o capô aberto usando um tablet de scanner, na oficina com o logo da JF na parede"
+                alt="Carlos, da JF Oficina, com a camisa preta e laranja da JF, diante do painel de ferramentas da oficina, da bancada com peças e de um bloco de motor em montagem"
               />
             </picture>
             <span className="pillars-photo__corner pillars-photo__corner--tl" aria-hidden="true" />
@@ -38,7 +38,7 @@ export function PillarsSection() {
           </div>
           <figcaption className="pillars-photo__tag">
             <span className="pillars-photo__dot" aria-hidden="true" />
-            Diagnóstico automotivo na JF Oficina
+            Equipe JF Oficina
           </figcaption>
         </figure>
 
