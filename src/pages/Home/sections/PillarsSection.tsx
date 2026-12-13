@@ -38,7 +38,7 @@ export function PillarsSection() {
           </div>
           <figcaption className="pillars-photo__tag">
             <span className="pillars-photo__dot" aria-hidden="true" />
-            Equipe JF Oficina
+            Profissional da JF Oficina
           </figcaption>
         </figure>
 
