@@ -77,6 +77,7 @@ export const navLinks = [
   { label: 'Diferenciais', to: '/#diferenciais' },
   { label: 'Como funciona', to: '/#como-funciona' },
   { label: 'Contato', to: '/#contato' },
+  { label: 'Como chegar', to: '/#localizacao' },
 ] as const;
 
 /** Abre em nova aba só quando houver número real configurado */

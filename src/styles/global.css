@@ -4152,3 +4152,24 @@ p {
     min-width: 0;
   }
 }
+
+/* ---------- Menu: item "Como chegar" ---------- */
+/* destino da rolagem com um respiro abaixo do menu fixo */
+#localizacao {
+  scroll-margin-top: 20px;
+}
+/* cada item do menu em uma linha só; em telas médias (901–1180 px), espaço levemente compactado */
+@media (min-width: 901px) {
+  .header__nav a {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 1180px) and (min-width: 901px) {
+  .header__nav {
+    gap: 14px;
+  }
+  .header__nav a {
+    font-size: 11.5px;
+    letter-spacing: 0.07em;
+  }
+}

@@ -11,8 +11,15 @@ export function Header() {
   // destaca no menu a seção que está na tela (só visual; os links não mudam)
   useEffect(() => {
     const ids = navLinks.map((l) => l.to.split('#')[1]).filter(Boolean) as string[];
+    // "Como chegar" (#localizacao) fica dentro de "Contato": entre as áreas visíveis no meio
+    // da tela, vale a última da ordem do menu (a mais específica)
+    const visible = new Set<string>();
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)));
+        const current = [...ids].reverse().find((id) => visible.has(id));
+        if (current) setActive(current);
+      },
       { rootMargin: '-50% 0px -50% 0px' },
     );
     ids.forEach((id) => {
