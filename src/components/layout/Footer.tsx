@@ -49,6 +49,9 @@ export function Footer() {
         <button type="button" className="footer__cookies" onClick={openConsentPreferences}>
           Preferências de cookies
         </button>
+        <p className="footer__credit">
+          Desenvolvido por <span className="footer__credit-name">WEXFORD TECHNOLOGY</span>
+        </p>
       </div>
     </footer>
   );
