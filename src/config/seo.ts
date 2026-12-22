@@ -75,8 +75,10 @@ export function businessJsonLd() {
     },
     // área de atendimento: a cidade onde a oficina está. Ampliar só com confirmação da JF.
     areaServed: { '@type': 'City', name: 'Mauá', containedInPlace: { '@type': 'State', name: 'São Paulo' } },
+    geo: { '@type': 'GeoCoordinates', latitude: l.geo.lat, longitude: l.geo.lng },
+    hasMap: `https://www.google.com/maps?cid=${l.googleCid}`,
     openingHoursSpecification: openingHours(),
-    sameAs: [site.contact.instagram],
+    sameAs: [site.contact.instagram, `https://www.google.com/maps?cid=${l.googleCid}`],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Serviços da JF Oficina',
@@ -152,6 +154,13 @@ function servicePageMeta(s: ServicePageData): PageMeta {
         { name: 'Início', path: '/' },
         { name: s.name, path },
       ]),
+      // perguntas frequentes visíveis na própria página (mesmo texto)
+      {
+        '@type': 'FAQPage',
+        '@id': `${abs(path)}#faq`,
+        isPartOf: { '@id': `${abs(path)}#webpage` },
+        mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      },
     ]),
   };
 }

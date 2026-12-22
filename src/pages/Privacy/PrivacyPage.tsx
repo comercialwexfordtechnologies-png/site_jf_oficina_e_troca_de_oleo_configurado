@@ -54,7 +54,8 @@ export function PrivacyPage() {
           {analyticsEnabled && (
             <li>
               <strong>Análise de visitas (opcional):</strong> com a sua permissão, o Google Analytics mede de forma estatística o uso do
-              site (páginas visitadas e botões clicados). Os dados digitados nos formulários não são enviados.
+              site (páginas visitadas e botões clicados). Os dados digitados nos formulários não são enviados, e os sinais de publicidade e a
+              personalização de anúncios ficam desativados.
             </li>
           )}
         </ul>
@@ -79,6 +80,12 @@ export function PrivacyPage() {
           <li>
             <strong>Google Maps:</strong> os botões “Como chegar” e “Abrir no Google Maps” levam ao site ou app do Google.
           </li>
+          {analyticsEnabled && (
+            <li>
+              <strong>Google Analytics:</strong> serviço de estatísticas do Google, usado só com a sua permissão, sujeito à política de
+              privacidade do Google.
+            </li>
+          )}
         </ul>
 
         <h2>4. Seus direitos</h2>

@@ -47,6 +47,14 @@ export const site = {
      * não alterar o destino do mapa. Sem coordenadas inventadas.
      */
     mapQuery: 'Rua Alfredo Bechelli, 422 - Jardim Itapark, Mauá - SP, 09351-360, Brasil',
+    /**
+     * Perfil oficial da JF no Google (Perfil da Empresa / Google Maps), conferido em 22/12/2026:
+     * mesmo nome, endereço ("R. Alfredo Becheli, 422"), telefone e horários do site.
+     * Coordenadas = marcador do próprio perfil. Os links abaixo abrem o perfil (com as avaliações).
+     */
+    googlePlaceId: 'ChIJp9LCX8xtzpQR2sBvuAUG3oI',
+    googleCid: '9429981291399332058',
+    geo: { lat: -23.684889, lng: -46.4354025 },
   },
 } as const;
 
@@ -54,9 +62,12 @@ const q = encodeURIComponent(site.location.mapQuery);
 /** Mapa incorporado do Google Maps (sem chave de API), com marcador no endereço */
 export const mapEmbedUrl = `https://maps.google.com/maps?q=${q}&z=17&hl=pt-BR&output=embed`;
 /** Abre o endereço no Google Maps (app no celular, site no computador) */
-export const mapOpenUrl = `https://www.google.com/maps/search/?api=1&query=${q}`;
+export const mapOpenUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('JF Oficina e Troca de Óleo, ' + site.location.mapQuery)}&query_place_id=${site.location.googlePlaceId}`;
 /** Rota até a oficina a partir da localização do visitante (link oficial do Google Maps) */
-export const mapDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+export const mapDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${q}&destination_place_id=${site.location.googlePlaceId}`;
+/** Perfil oficial no Google Maps e link direto para deixar uma avaliação */
+export const googleProfileUrl = `https://www.google.com/maps?cid=${site.location.googleCid}`;
+export const googleReviewUrl = `https://search.google.com/local/writereview?placeid=${site.location.googlePlaceId}`;
 
 export function whatsappLink(message = 'Olá! Gostaria de agendar um serviço na JF Oficina.') {
   const n = site.contact.whatsapp;
