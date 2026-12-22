@@ -114,7 +114,11 @@ function installClickTracking() {
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
       if (!a || a.dataset.gaForm !== undefined) return;
       const href = a.href;
-      const where = a.dataset.gaLocation || a.closest('[id]')?.id || 'pagina';
+      const where =
+        a.dataset.gaLocation ||
+        (a.closest('header') ? 'cabecalho' : a.closest('footer') ? 'rodape' : a.closest('.wa') ? 'widget_whatsapp' : '') ||
+        a.closest('[id]:not(#root)')?.id ||
+        'pagina';
       const service = a.dataset.service;
       const extra: Record<string, string> = { link_location: where, ...(service ? { service } : {}) };
       if (href.startsWith('https://wa.me/') || href.startsWith('https://api.whatsapp.com/')) {

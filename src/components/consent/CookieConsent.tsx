@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { analyticsEnabled } from '@/lib/analytics';
 import { CATEGORIES, type Category, onConsentOpen, saveConsent, useConsent } from '@/lib/consent';
 
 // quem escolheu antes de existir a categoria "Análise de visitas" precisa ser perguntado de novo
@@ -123,7 +124,11 @@ export function CookieConsent() {
                 <i aria-hidden="true" />
               </label>
             ))}
-            <p className="cc__note">Este site não usa ferramentas de análise, publicidade ou rastreamento.</p>
+            <p className="cc__note">
+              {analyticsEnabled
+                ? 'Este site não usa publicidade nem rastreamento para anúncios. A análise de visitas só é ativada se você permitir.'
+                : 'Este site não usa ferramentas de análise, publicidade ou rastreamento.'}
+            </p>
           </fieldset>
         )}
       </div>
