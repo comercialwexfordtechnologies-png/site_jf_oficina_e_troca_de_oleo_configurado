@@ -20,13 +20,13 @@ Nenhuma chave, token ou senha fica neste repositório. O ID de métricas é púb
 - Sinais do Google e personalização de anúncios ficam desligados. `ad_storage`, `ad_user_data` e `ad_personalization` ficam como "denied".
 - **Nada digitado nos formulários vai para o Analytics.** Nome, telefone, modelo, ano e mensagem ficam de fora. Só vão textos fixos do site: o serviço escolhido na lista, o identificador do formulário e a seção da página.
 - Anti-duplicação: o mesmo evento, com os mesmos parâmetros, em menos de 1,5 s conta uma vez só (clique duplo, toque repetido).
-- O `page_view` é enviado manualmente a cada troca de rota. Na medição otimizada, a opção "alterações de histórico" está desligada para não contar duas vezes.
+- `page_view`: o da página aberta no momento do consentimento é registrado pelo próprio GA4 (medição otimizada, que não pode ser desligada). As navegações internas (SPA) são enviadas pelo site. A opção "alterações de histórico" fica desligada para não contar duas vezes. Validado no Tempo real: 1 `page_view` por página.
 
 ## Eventos
 
 | Evento | Nível | Quando dispara | Parâmetros |
 |---|---|---|---|
-| `page_view` | visita | cada página aberta | `page_path`, `page_title` |
+| `page_view` | visita | cada página aberta (1 por página) | `page_location`, `page_title` |
 | `whatsapp_click` | **clique** | qualquer botão ou link do WhatsApp (topo, hero, cards, rodapé, páginas de serviço) | `link_location`, `service`* |
 | `quote_request` | **solicitação de orçamento** | botão "Pedir orçamento pelo WhatsApp" das páginas de serviço | `service`, `method=whatsapp` |
 | `generate_lead` | **solicitação de contato** | formulário (contato ou widget) preenchido e validado, que abriu o WhatsApp com a mensagem pronta | `form_id` (`formulario_contato` / `widget_whatsapp`), `service`*, `method=whatsapp` |

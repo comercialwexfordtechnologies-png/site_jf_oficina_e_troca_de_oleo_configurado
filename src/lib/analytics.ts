@@ -25,6 +25,7 @@ declare global {
 let loaded = false;
 let allowed = false;
 let lastPath = '';
+let configuredPath = '';
 
 export function setAnalyticsConsent(granted: boolean) {
   if (!analyticsEnabled || typeof window === 'undefined') return;
@@ -48,7 +49,9 @@ export function setAnalyticsConsent(granted: boolean) {
     s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
     document.head.appendChild(s);
     installClickTracking();
-    if (lastPath) sendPageView(lastPath, document.title);
+    // O GA4 registra sozinho o page_view da página aberta no momento do consentimento
+    // (medição otimizada, não desativável). Daqui em diante só as navegações internas.
+    configuredPath = lastPath || location.pathname;
   } else {
     window.gtag?.('consent', 'update', { analytics_storage: 'granted' });
   }
@@ -61,6 +64,11 @@ function sendPageView(path: string, title: string) {
 export function trackPageView(path: string, title: string) {
   if (!analyticsEnabled || path === lastPath) return;
   lastPath = path;
+  if (path === configuredPath) {
+    configuredPath = ''; // já contado pelo GA4 ao carregar
+    return;
+  }
+  configuredPath = '';
   if (allowed && loaded) sendPageView(path, title);
 }
 
