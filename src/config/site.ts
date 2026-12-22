@@ -27,6 +27,11 @@ export const site = {
       { days: 'Sexta-feira', time: '08:00 às 19:00' },
       { days: 'Sábado', time: '08:00 às 14:00' },
     ] as { days: string; time: string }[],
+    /**
+     * Recesso confirmado pela JF (22/12/2026): fechado de 23/12/2026 a 03/01/2027, volta em 04/01/2027.
+     * O aviso some sozinho a partir da data de retorno; depois disso pode ser removido.
+     */
+    closure: { from: '2026-12-23', to: '2027-01-03', reopen: '2027-01-04', text: 'Recesso de fim de ano: fechado de 23/12 a 03/01. Voltamos em 04/01.' },
     /** Instagram oficial */
     instagram: 'https://www.instagram.com/jf_oficina_e_troca_de_oleo/',
     instagramHandle: '@jf_oficina_e_troca_de_oleo',

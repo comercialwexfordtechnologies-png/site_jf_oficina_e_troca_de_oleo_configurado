@@ -5,6 +5,7 @@ import { mapDirectionsUrl, site, waTarget, whatsappLink } from '@/config/site';
 import { asset } from '@/lib/asset';
 import { Icon } from '@/components/ui/Icon';
 import { useSeo } from '@/components/seo/useSeo';
+import { ClosureNotice } from '@/components/contact/ClosureNotice';
 
 function WhatsAppCta({ s, className = 'btn btn--primary btn--lg' }: { s: ServicePageData; className?: string }) {
   return (
@@ -145,6 +146,7 @@ export function ServicePage({ slug }: { slug: string }) {
                 </div>
               ))}
             </dl>
+            <ClosureNotice />
           </div>
         </div>
       </section>

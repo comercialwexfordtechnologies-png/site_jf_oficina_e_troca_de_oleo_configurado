@@ -5,6 +5,7 @@ import { ContactForm } from '@/components/contact/ContactForm';
 import { LocationMap } from '@/components/contact/LocationMap';
 import { WhatsAppIcon } from '@/components/whatsapp/WhatsAppWidget';
 import { InstagramIcon } from '@/components/ui/InstagramIcon';
+import { ClosureNotice } from '@/components/contact/ClosureNotice';
 
 /** CONTATO — formulário "Fale com a JF Oficina" sempre visível + dados de atendimento */
 export function ContactSection() {
@@ -58,6 +59,7 @@ export function ContactSection() {
                         </li>
                       ))}
                     </ul>
+                    <ClosureNotice />
                   </dd>
                 </div>
               )}

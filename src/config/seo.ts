@@ -78,6 +78,14 @@ export function businessJsonLd() {
     geo: { '@type': 'GeoCoordinates', latitude: l.geo.lat, longitude: l.geo.lng },
     hasMap: `https://www.google.com/maps?cid=${l.googleCid}`,
     openingHoursSpecification: openingHours(),
+    // fechamento temporário (recesso) enquanto vigente na data do build
+    ...(site.contact.closure && new Date().toISOString().slice(0, 10) < site.contact.closure.reopen
+      ? {
+          specialOpeningHoursSpecification: [
+            { '@type': 'OpeningHoursSpecification', opens: '00:00', closes: '00:00', validFrom: site.contact.closure.from, validThrough: site.contact.closure.to },
+          ],
+        }
+      : {}),
     sameAs: [site.contact.instagram, `https://www.google.com/maps?cid=${l.googleCid}`],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',

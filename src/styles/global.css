@@ -3807,6 +3807,19 @@ p {
   color: #8f929a;
   font-weight: 500;
 }
+.closure-notice {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--orange);
+  background: rgba(255, 122, 0, 0.08);
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #f1f2f4;
+}
+.svp-card .closure-notice {
+  margin: 0;
+}
 .ig-icon {
   flex: none;
   width: 20px;
