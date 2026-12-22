@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
 import { site, waMeUrl } from '@/config/site';
+import { trackLead } from '@/lib/analytics';
 
 /**
  * Botão flutuante do WhatsApp + formulário "Fale com a JF Oficina".
@@ -340,7 +341,10 @@ export function WhatsAppWidget() {
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={(e) => tryOpenWhatsApp(e)}
+                  data-ga-form
+                  onClick={(e) => {
+                    if (tryOpenWhatsApp(e)) trackLead('widget_whatsapp', fields.servico || undefined);
+                  }}
                 >
                   <WhatsAppIcon />
                   Chamar no WhatsApp

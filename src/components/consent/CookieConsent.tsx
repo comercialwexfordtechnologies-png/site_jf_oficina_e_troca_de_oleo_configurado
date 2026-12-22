@@ -1,6 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { CATEGORIES, type Category, onConsentOpen, saveConsent, useConsent } from '@/lib/consent';
 
+// quem escolheu antes de existir a categoria "Análise de visitas" precisa ser perguntado de novo
+const missingCategory = (choices: Partial<Record<Category, boolean>>) => CATEGORIES.some((c) => typeof choices[c.id] !== 'boolean');
+
 /**
  * Aviso de cookies (LGPD): não bloqueia a navegação (sem fundo escuro, sem travar a rolagem).
  * Três opções de mesmo peso: Aceitar todos · Recusar não essenciais · Personalizar.
@@ -20,6 +23,10 @@ export function CookieConsent() {
   // primeira visita: mostra o aviso
   useEffect(() => {
     if (!consent) setOpen(true);
+    else if (missingCategory(consent.choices)) {
+      setDraft({ ...none(), ...consent.choices });
+      setOpen(true);
+    }
   }, [consent]);
 
   // link do rodapé: reabre já em "Personalizar", com a escolha atual marcada

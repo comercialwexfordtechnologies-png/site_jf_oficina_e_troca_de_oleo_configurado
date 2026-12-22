@@ -1,9 +1,9 @@
 /**
- * Google Analytics 4 — preparado, DESLIGADO até existir um ID real.
+ * Google Analytics 4 — propriedade "JF Oficina e Troca de Óleo" (ID de métricas G-GH6TBQ0KMG).
  *
- * Para ativar: na Vercel, em Settings › Environment Variables, crie VITE_GA4_ID com o ID da
- * propriedade (formato G-XXXXXXXXXX) e faça um novo deploy. Sem essa variável nada é carregado
- * e o aviso de cookies continua mostrando só o mapa.
+ * O ID vem da variável VITE_GA4_ID (Vercel › Settings › Environment Variables) e entra no
+ * build. Sem essa variável nada é carregado e o aviso de cookies mostra só o mapa.
+ * Eventos e integração com o CRM: docs/INTEGRACAO-GA4-CRM.md
  *
  * Regras:
  *  • o script do Google só é carregado depois que o visitante aceita "Análise de visitas";
@@ -64,31 +64,68 @@ export function trackPageView(path: string, title: string) {
   if (allowed && loaded) sendPageView(path, title);
 }
 
-/** Evento sem dados pessoais. params: só textos fixos do site (serviço, seção). */
-export function trackEvent(name: string, params: Record<string, string> = {}) {
-  if (!analyticsEnabled || !allowed || !loaded) return;
-  window.gtag?.('event', name, { ...params, page_path: location.pathname });
+/** Página atual em categorias fixas, para cruzar eventos por página e serviço. */
+const SERVICE_SLUGS = ['troca-de-oleo', 'revisao-preventiva', 'filtros-e-lubrificacao', 'diagnostico-automotivo', 'manutencao-automotiva'];
+function pageContext(): Record<string, string> {
+  const path = location.pathname.replace(/\/+$/, '') || '/';
+  const slug = path.slice(1);
+  if (path === '/') return { page_type: 'home' };
+  if (SERVICE_SLUGS.includes(slug)) return { page_type: 'servico', page_service: slug };
+  if (slug === 'politica-de-privacidade') return { page_type: 'privacidade' };
+  return { page_type: 'outra' };
 }
 
-/** Cliques em WhatsApp, telefone e Como chegar, identificados pelo link (delegação, sem mexer nos componentes) */
+// evita contar duas vezes o mesmo evento por clique duplo / toque repetido
+const recent = new Map<string, number>();
+function isDuplicate(key: string) {
+  const now = Date.now();
+  const last = recent.get(key) ?? 0;
+  recent.set(key, now);
+  return now - last < 1500;
+}
+
+/** Evento sem dados pessoais. params: só textos fixos do site (serviço, seção, formulário). */
+export function trackEvent(name: string, params: Record<string, string> = {}) {
+  if (!analyticsEnabled || !allowed || !loaded) return;
+  if (isDuplicate(name + '|' + JSON.stringify(params))) return;
+  window.gtag?.('event', name, { ...pageContext(), ...params, page_path: location.pathname });
+}
+
+/**
+ * Solicitação de contato: formulário validado que abriu o WhatsApp com a mensagem pronta.
+ * Envia só o identificador do formulário e o serviço escolhido na lista fixa do site —
+ * nunca nome, telefone, modelo, ano ou mensagem.
+ */
+export function trackLead(formId: 'formulario_contato' | 'widget_whatsapp', service?: string) {
+  trackEvent('generate_lead', { form_id: formId, method: 'whatsapp', ...(service ? { service: service.slice(0, 60) } : {}) });
+}
+
+/**
+ * Cliques identificados pelo link (delegação, sem mexer no visual):
+ *  • whatsapp_click  — qualquer link do WhatsApp (botões, cards, rodapé)
+ *  • quote_request   — botão "Pedir orçamento" (data-quote), além do whatsapp_click
+ *  • phone_click / directions_click / map_open_click
+ * Links de envio dos formulários (data-ga-form) são contados só por trackLead, depois da validação.
+ */
 function installClickTracking() {
   document.addEventListener(
     'click',
     (e) => {
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
-      if (!a) return;
+      if (!a || a.dataset.gaForm !== undefined) return;
       const href = a.href;
-      const where = a.closest('[id]')?.id || 'pagina';
-      if (href.startsWith('https://wa.me/')) {
-        const service = a.dataset.service;
-        trackEvent('whatsapp_click', { link_location: where, ...(service ? { service } : {}) });
-        if (service || /orçamento|orcamento/i.test(a.textContent || '')) trackEvent('generate_lead', { method: 'whatsapp', link_location: where });
+      const where = a.dataset.gaLocation || a.closest('[id]')?.id || 'pagina';
+      const service = a.dataset.service;
+      const extra: Record<string, string> = { link_location: where, ...(service ? { service } : {}) };
+      if (href.startsWith('https://wa.me/') || href.startsWith('https://api.whatsapp.com/')) {
+        trackEvent('whatsapp_click', extra);
+        if (a.dataset.quote !== undefined) trackEvent('quote_request', { ...extra, method: 'whatsapp' });
       } else if (href.startsWith('tel:')) {
-        trackEvent('phone_click', { link_location: where });
+        trackEvent('phone_click', extra);
       } else if (href.includes('google.com/maps/dir/')) {
-        trackEvent('directions_click', { link_location: where });
-      } else if (href.includes('google.com/maps/search/')) {
-        trackEvent('map_open_click', { link_location: where });
+        trackEvent('directions_click', extra);
+      } else if (href.includes('google.com/maps/search/') || href.includes('maps.google.com')) {
+        trackEvent('map_open_click', extra);
       }
     },
     { capture: true },

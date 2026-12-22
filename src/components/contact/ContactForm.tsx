@@ -1,6 +1,7 @@
 import { useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { site, waMeUrl } from '@/config/site';
 import { WhatsAppIcon } from '@/components/whatsapp/WhatsAppWidget';
+import { trackLead } from '@/lib/analytics';
 
 /**
  * Formulário "Fale com a JF Oficina" fixo na seção/página CONTATO.
@@ -248,7 +249,17 @@ export function ContactForm() {
           <b aria-hidden="true">*</b> Campos obrigatórios. A conversa abre no WhatsApp da JF Oficina ({site.contact.phoneDisplay}) para você confirmar o envio.
         </p>
         {/* link real do wa.me: abre o WhatsApp com a mensagem pronta (nada é enviado sem a confirmação do visitante) */}
-        <a ref={linkRef} className="cf-submit" href={url} target="_blank" rel="noopener noreferrer" onClick={(e) => check(e)}>
+        <a
+          ref={linkRef}
+          className="cf-submit"
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-ga-form
+          onClick={(e) => {
+            if (check(e)) trackLead('formulario_contato', fields.servico || undefined);
+          }}
+        >
           <WhatsAppIcon />
           Enviar pelo WhatsApp
         </a>

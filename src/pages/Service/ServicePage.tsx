@@ -8,7 +8,7 @@ import { useSeo } from '@/components/seo/useSeo';
 
 function WhatsAppCta({ s, className = 'btn btn--primary btn--lg' }: { s: ServicePageData; className?: string }) {
   return (
-    <a className={className} href={whatsappLink(s.whatsappMessage)} target={waTarget} rel="noopener noreferrer" data-service={s.slug}>
+    <a className={className} href={whatsappLink(s.whatsappMessage)} target={waTarget} rel="noopener noreferrer" data-service={s.slug} data-quote>
       Pedir orçamento pelo WhatsApp
     </a>
   );

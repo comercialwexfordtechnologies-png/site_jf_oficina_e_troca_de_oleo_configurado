@@ -261,6 +261,7 @@ export function ServicesSection() {
                     href={whatsappLink(`Olá! Quero saber mais sobre: ${s.title}.`)}
                     target={waTarget}
                     rel="noreferrer"
+                    data-service={s.title}
                     tabIndex={i === active ? 0 : -1}
                   >
                     Saiba mais
