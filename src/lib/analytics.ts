@@ -116,7 +116,7 @@ function installClickTracking() {
       const href = a.href;
       const where =
         a.dataset.gaLocation ||
-        (a.closest('header') ? 'cabecalho' : a.closest('footer') ? 'rodape' : a.closest('.wa') ? 'widget_whatsapp' : '') ||
+        (a.closest('header.header') ? 'cabecalho' : a.closest('footer.footer') ? 'rodape' : a.closest('.svp-hero') ? 'topo_servico' : a.closest('.wa') ? 'widget_whatsapp' : '') ||
         a.closest('[id]:not(#root)')?.id ||
         'pagina';
       const service = a.dataset.service;
