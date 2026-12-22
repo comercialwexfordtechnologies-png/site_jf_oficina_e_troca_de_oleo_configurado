@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
 import { serviceSlides } from '@/config/content';
+import { servicePageBySlide } from '@/config/services';
+import { Link } from 'react-router-dom';
 import { waTarget, whatsappLink } from '@/config/site';
 import { Icon } from '@/components/ui/Icon';
 import { asset } from '@/lib/asset';
@@ -232,13 +234,28 @@ export function ServicesSection() {
                   <span className="svc-card__icon">
                     <Icon name={s.icon} />
                   </span>
-                  <h3>{s.title}</h3>
+                  <h3>
+                    {servicePageBySlide(i) ? (
+                      <Link
+                        className="svc-card__title-link"
+                        to={`/${servicePageBySlide(i)!.slug}`}
+                        tabIndex={i === active ? 0 : -1}
+                        title={`Detalhes: ${s.title}`}
+                        onClick={(e) => i !== active && e.preventDefault()}
+                      >
+                        {s.title}
+                      </Link>
+                    ) : (
+                      s.title
+                    )}
+                  </h3>
                   <p>{s.text}</p>
                   <ul className="svc-card__details">
                     {s.details.map((d2) => (
                       <li key={d2}>{d2}</li>
                     ))}
                   </ul>
+
                   <a
                     className="svc-card__cta"
                     href={whatsappLink(`Olá! Quero saber mais sobre: ${s.title}.`)}

@@ -94,7 +94,7 @@ export function LocationMap() {
                 <b>Mapa do Google Maps</b>
                 Para exibir o mapa interativo, é preciso permitir conteúdo do Google Maps, que pode gravar cookies do Google.
               </p>
-              <button type="button" className="loc__allow" onClick={() => saveConsent({ ...(consent?.choices ?? { maps: false }), maps: true })}>
+              <button type="button" className="loc__allow" onClick={() => saveConsent({ analytics: false, ...consent?.choices, maps: true })}>
                 Permitir e carregar o mapa
               </button>
               <a href={mapOpenUrl} target="_blank" rel="noopener noreferrer">

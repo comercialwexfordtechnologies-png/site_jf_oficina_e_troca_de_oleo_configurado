@@ -67,7 +67,11 @@ export function HeroSection() {
       <div className="hero__stage">
         <div className="hero__frame" ref={frameRef}>
           <picture>
-            <source srcSet={asset('/brand/jf-hero-live.webp')} type="image/webp" />
+            <source
+              srcSet={`${asset('/brand/jf-hero-live-960.webp')} 960w, ${asset('/brand/jf-hero-live-1280.webp')} 1280w, ${asset('/brand/jf-hero-live.webp')} 1672w`}
+              sizes="100vw"
+              type="image/webp"
+            />
             <img
               className="hero__img"
               src={asset('/brand/jf-hero-live.jpg')}
@@ -96,7 +100,9 @@ export function HeroSection() {
 
         <div className="hero__copy">
           <motion.p className="hero__kicker" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.3, ease }}>
-            Oficina mecânica e troca de óleo
+            <span>
+              Oficina mecânica e troca de óleo<span className="hero__kicker-city"> em Mauá</span>
+            </span>
           </motion.p>
           <motion.h1 className="hero__title" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.45, ease }}>
             Seu carro no ritmo <span>certo.</span>

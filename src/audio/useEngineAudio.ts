@@ -3,7 +3,7 @@ import { engineSound } from './EngineSound';
 
 /** Estado do ronco (ligado/volume) compartilhado entre todos os controles da página */
 export function useEngineAudio() {
-  const { enabled, volume } = useSyncExternalStore(engineSound.subscribe, engineSound.getSnapshot);
+  const { enabled, volume } = useSyncExternalStore(engineSound.subscribe, engineSound.getSnapshot, engineSound.getSnapshot);
   return {
     enabled,
     volume,

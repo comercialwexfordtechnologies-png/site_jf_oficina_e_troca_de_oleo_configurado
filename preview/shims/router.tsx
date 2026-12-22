@@ -5,3 +5,8 @@ export function Link({ to, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & 
   const href = to.startsWith('/#') ? to.slice(1) : '#conteudo';
   return <a href={href} {...rest} />;
 }
+
+/** a pré-visualização é sempre a Home */
+export function useLocation() {
+  return { pathname: '/', hash: '', search: '' };
+}

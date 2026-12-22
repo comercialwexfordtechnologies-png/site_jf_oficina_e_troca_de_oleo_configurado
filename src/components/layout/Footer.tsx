@@ -46,9 +46,14 @@ export function Footer() {
         <p>
           © {year} {site.name}. Todos os direitos reservados.
         </p>
-        <button type="button" className="footer__cookies" onClick={openConsentPreferences}>
-          Preferências de cookies
-        </button>
+        <span className="footer__legal-links">
+          <Link className="footer__cookies" to="/politica-de-privacidade">
+            Política de privacidade
+          </Link>
+          <button type="button" className="footer__cookies" onClick={openConsentPreferences}>
+            Preferências de cookies
+          </button>
+        </span>
         <p className="footer__credit">
           Desenvolvido por <span className="footer__credit-name">WEXFORD TECHNOLOGY</span>
         </p>

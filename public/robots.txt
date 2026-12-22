@@ -2,5 +2,4 @@
 User-agent: *
 Allow: /
 
-# Ao publicar no domínio oficial, ative a linha abaixo com o endereço real do site:
-# Sitemap: https://SEU-DOMINIO/sitemap.xml
+Sitemap: https://www.jfoficina.com.br/sitemap.xml

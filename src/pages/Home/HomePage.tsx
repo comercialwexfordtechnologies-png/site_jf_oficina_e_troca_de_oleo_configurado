@@ -7,8 +7,10 @@ import { ServicesSection } from './sections/ServicesSection';
 import { PillarsSection } from './sections/PillarsSection';
 import { ProcessSection } from './sections/ProcessSection';
 import { ContactSection } from './sections/ContactSection';
+import { useSeo } from '@/components/seo/useSeo';
 
 export function HomePage() {
+  useSeo();
   return (
     <>
       <HeroSection />

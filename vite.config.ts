@@ -7,6 +7,8 @@ export default defineConfig({
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
+  // build de servidor (pré-renderização): empacota as bibliotecas de animação junto
+  ssr: { noExternal: ['gsap', 'framer-motion'] },
   build: {
     target: 'es2020',
     chunkSizeWarningLimit: 1200,

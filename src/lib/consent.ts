@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { analyticsEnabled } from './analytics';
 
 /**
  * Consentimento de cookies (LGPD) — JF Oficina.
@@ -9,10 +10,10 @@ import { useEffect, useState } from 'react';
  *     (localStorage), sem nome, e-mail, IP ou qualquer dado pessoal.
  *   • Terceiros: o mapa incorporado do Google Maps pode gravar cookies do Google.
  *     Por isso ele só é carregado com permissão ("maps").
- * Se no futuro for instalada uma ferramenta de análise ou publicidade, acrescente a categoria
- * em CATEGORIES e só carregue a ferramenta quando hasConsent('<categoria>') for verdadeiro.
+ *   • Análise (Google Analytics 4): só existe quando VITE_GA4_ID estiver configurado
+ *     (ver src/lib/analytics.ts). Sem o ID, a categoria nem aparece no aviso.
  */
-export type Category = 'maps';
+export type Category = 'maps' | 'analytics';
 
 export const CATEGORIES: { id: Category; title: string; text: string }[] = [
   {
@@ -20,6 +21,15 @@ export const CATEGORIES: { id: Category; title: string; text: string }[] = [
     title: 'Mapa do Google (conteúdo de terceiros)',
     text: 'Exibe o mapa interativo da localização da oficina. Ao ser carregado, o Google pode gravar cookies próprios, conforme a política de privacidade do Google.',
   },
+  ...(analyticsEnabled
+    ? [
+        {
+          id: 'analytics' as Category,
+          title: 'Análise de visitas (Google Analytics)',
+          text: 'Mede de forma estatística quantas pessoas visitam o site e quais páginas e botões são usados. Os dados digitados nos formulários não são enviados.',
+        },
+      ]
+    : []),
 ];
 
 export type ConsentState = { version: 1; date: string; choices: Record<Category, boolean> };
