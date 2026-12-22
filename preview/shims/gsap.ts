@@ -14,3 +14,4 @@ const stub = {
 };
 const g = (window as unknown as { gsap?: unknown }).gsap ?? stub;
 export default g as any;
+export const gsap = g as any;

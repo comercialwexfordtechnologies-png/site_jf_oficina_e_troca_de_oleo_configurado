@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
 import { site, waTarget, whatsappLink } from '@/config/site';
 import { asset } from '@/lib/asset';
 import { addScrollImpulse, drive, MAX_SPEED, subscribeFrame } from '@/state/driveStore';
@@ -17,8 +16,6 @@ import { IMG_H, IMG_W, pct, SPOTS } from './heroGeometry';
  * Aceleração: segurar o botão / Espaço, ou rolar a página (impulso por rolagem).
  * Para trocar o enquadramento, ajuste heroGeometry.ts e .hero no CSS.
  */
-const ease = [0.16, 1, 0.3, 1] as const;
-
 const sound = SPOTS.sound;
 const soundStyle = pct(sound.cx - sound.r, sound.cy - sound.r, sound.r * 2, sound.r * 2);
 const volumeStyle = pct(SPOTS.volume.x, SPOTS.volume.y, SPOTS.volume.w, SPOTS.volume.h);
@@ -99,25 +96,26 @@ export function HeroSection() {
         </div>
 
         <div className="hero__copy">
-          <motion.p className="hero__kicker" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.3, ease }}>
+          {/* entrada em CSS (hero-in): mesmo tempo, distância e curva da versão anterior, sem esperar o JavaScript */}
+          <p className="hero__kicker hero-in hero-in--1">
             <span>
               Oficina mecânica e troca de óleo<span className="hero__kicker-city"> em Mauá</span>
             </span>
-          </motion.p>
-          <motion.h1 className="hero__title" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.45, ease }}>
+          </p>
+          <h1 className="hero__title hero-in hero-in--2">
             Seu carro no ritmo <span>certo.</span>
-          </motion.h1>
-          <motion.p className="hero__lead" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.6, ease }}>
+          </h1>
+          <p className="hero__lead hero-in hero-in--3">
             {site.slogan}.
-          </motion.p>
-          <motion.div className="hero__actions" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.75, ease }}>
+          </p>
+          <div className="hero__actions hero-in hero-in--4">
             <a className="btn btn--primary" href={whatsappLink()} target={waTarget} rel="noreferrer">
               Agendar pelo WhatsApp
             </a>
             <a className="btn btn--ghost" href="#servicos">
               Ver serviços
             </a>
-          </motion.div>
+          </div>
         </div>
 
         {/* controles em barra (celular / telas em pé) */}

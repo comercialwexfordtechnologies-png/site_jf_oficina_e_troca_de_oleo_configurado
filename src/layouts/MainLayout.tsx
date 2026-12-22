@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -46,9 +46,13 @@ export function MainLayout() {
       <main id="conteudo">
         <Outlet />
       </main>
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
       {/* global: montado uma vez no layout, presente em todas as páginas */}
-      <WhatsAppWidget />
+      <Suspense fallback={null}>
+        <WhatsAppWidget />
+      </Suspense>
       {mounted && <CookieConsent />}
     </>
   );

@@ -70,3 +70,38 @@
   font-display: swap;
   src: url('/fonts/inter-latin-600-normal.woff2') format('woff2');
 }
+
+/* Fontes de reserva ajustadas: enquanto a Barlow carrega, o texto usa Arial (ou equivalente)
+   redimensionada para ocupar a mesma largura. Evita quebras de linha e deslocamentos (CLS)
+   quando a fonte real chega. Proporções medidas sobre os textos do site. */
+@font-face {
+  font-family: 'Barlow Condensed Fallback';
+  font-weight: 100 600;
+  src: local('Arial'), local('Liberation Sans'), local('Roboto'), local('Helvetica');
+  size-adjust: 92%;
+}
+@font-face {
+  font-family: 'Barlow Condensed Fallback';
+  font-weight: 601 900;
+  src: local('Arial Bold'), local('Arial'), local('Liberation Sans Bold'), local('Liberation Sans'), local('Roboto Bold'), local('Roboto'), local('Helvetica Bold');
+  size-adjust: 73%;
+}
+@font-face {
+  font-family: 'Barlow Condensed Fallback';
+  font-style: italic;
+  font-weight: 601 900;
+  src: local('Arial Bold Italic'), local('Arial Bold'), local('Liberation Sans Bold Italic'), local('Liberation Sans Bold'), local('Roboto Bold Italic'), local('Roboto Bold');
+  size-adjust: 73%;
+}
+@font-face {
+  font-family: 'Barlow Fallback';
+  font-weight: 100 550;
+  src: local('Arial'), local('Liberation Sans'), local('Roboto'), local('Helvetica');
+  size-adjust: 92%;
+}
+@font-face {
+  font-family: 'Barlow Fallback';
+  font-weight: 551 900;
+  src: local('Arial Bold'), local('Arial'), local('Liberation Sans Bold'), local('Liberation Sans'), local('Roboto Medium'), local('Roboto');
+  size-adjust: 90%;
+}

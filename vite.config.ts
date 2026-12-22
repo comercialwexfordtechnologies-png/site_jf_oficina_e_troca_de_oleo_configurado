@@ -8,17 +8,10 @@ export default defineConfig({
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
   // build de servidor (pré-renderização): empacota as bibliotecas de animação junto
-  ssr: { noExternal: ['gsap', 'framer-motion'] },
+  ssr: { noExternal: ['gsap'] },
   build: {
     target: 'es2020',
     chunkSizeWarningLimit: 1200,
-    rollupOptions: {
-      output: {
-        // Separa as bibliotecas de animação do restante para a página abrir rápido
-        manualChunks: {
-          motion: ['gsap', 'framer-motion'],
-        },
-      },
-    },
+    // GSAP vira um pedaço separado, carregado sob demanda (src/lib/loadGsap.ts)
   },
 });

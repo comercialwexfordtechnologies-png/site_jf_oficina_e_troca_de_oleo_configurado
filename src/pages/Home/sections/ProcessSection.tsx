@@ -1,27 +1,37 @@
-import { useLayoutEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useRef } from 'react';
 import { steps } from '@/config/content';
 import { useReveal } from '@/hooks/useReveal';
-
-gsap.registerPlugin(ScrollTrigger);
+import { loadGsap, whenIdle } from '@/lib/loadGsap';
 
 export function ProcessSection() {
   const ref = useRef<HTMLElement>(null);
   const lineRef = useRef<HTMLDivElement>(null);
   useReveal(ref);
 
-  // A "pista" laranja se preenche conforme a rolagem
-  useLayoutEffect(() => {
+  // A "pista" laranja se preenche conforme a rolagem (GSAP sob demanda, preparado num momento ocioso)
+  useEffect(() => {
     if (!lineRef.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const tween = gsap.fromTo(
-      lineRef.current,
-      { scaleX: 0 },
-      { scaleX: 1, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top 70%', end: 'bottom 60%', scrub: true } },
-    );
+    let alive = true;
+    let stop: (() => void) | undefined;
+    let cancelIdle: (() => void) | undefined;
+    loadGsap().then(({ gsap }) => {
+      cancelIdle = whenIdle(() => {
+        if (!alive || !lineRef.current) return;
+        const tween = gsap.fromTo(
+          lineRef.current,
+          { scaleX: 0 },
+          { scaleX: 1, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top 70%', end: 'bottom 60%', scrub: true } },
+        );
+        stop = () => {
+          tween.scrollTrigger?.kill();
+          tween.kill();
+        };
+      });
+    });
     return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
+      alive = false;
+      cancelIdle?.();
+      stop?.();
     };
   }, []);
 
